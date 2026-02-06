@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Школьный Навигационный Бот | Нейросетевой помощник будущего</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    <style>
+        /* ===== СБРОС И ГЛОБАЛЬНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-glow: #818cf8;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --accent-glow: #22d3ee;
+            --neon: #00ff88;
+            --neon-glow: #00ffaa;
+            --dark: #0f172a;
+            --darker: #020617;
+            --light: #f1f5f9;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 25%, #06b6d4 50%, #10b981 75%, #f59e0b 100%);
+            --gradient-glow: linear-gradient(135deg, #818cf8 0%, #a78bfa 25%, #22d3ee 50%, #34d399 75%, #fbbf24 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--darker);
+            color: var(--light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== НЕЙРО-КОСМИЧЕСКИЙ ФОН ===== */
+        .neural-network-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 300%;
+            z-index: -3;
+            opacity: 0.3;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 20%);
+            animation: neuralFloat 40s infinite linear;
+        }
+
+        .quantum-particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .quantum-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon);
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: quantumFloat 8s infinite ease-in-out;
+            box-shadow: 
+                0 0 20px var(--neon),
+                0 0 40px var(--neon-glow);
+        }
+
+        .hologram-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s infinite linear;
+            opacity: 0.2;
+        }
+
+        /* ===== НЕВЕРОЯТНЫЕ АНИМАЦИИ ===== */
+        @keyframes neuralFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-100%, -100%) rotate(360deg); }
+        }
+
+        @keyframes quantumFloat {
+            0%, 100% { 
+                transform: 
+                    translate3d(0, 0, 0) 
+                    scale(1) 
+                    rotate(0deg);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: 
+                    translate3d(100px, 50px, 100px) 
+                    scale(1.5) 
+                    rotate(90deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: 
+                    translate3d(-50px, 150px, 200px) 
+                    scale(0.8) 
+                    rotate(180deg);
+                opacity: 0.6;
+            }
+            75% { 
+                transform: 
+                    translate3d(-150px, 50px, 100px) 
+                    scale(1.2) 
+                    rotate(270deg);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        @keyframes hologramFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes quantumGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px var(--neon),
+                    0 0 40px var(--neon-glow);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 40px var(--neon),
+                    0 0 80px var(--neon-glow),
+                    0 0 120px rgba(0, 255, 170, 0.3);
+            }
+        }
+
+        @keyframes morphingGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: 
+                    translateY(50px) 
+                    scale(0.8) 
+                    perspective(1000px) 
+                    rotateX(-30deg);
+            }
+            to {
+                opacity: 1;
+                transform: 
+                    translateY(0) 
+                    scale(1) 
+                    perspective(1000px) 
+                    rotateX(0);
+            }
+        }
+
+        @keyframes particleWave {
+            0% { transform: translateX(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) rotate(360deg); }
+        }
+
+        /* ===== СУПЕР ЗАГРУЗЧИК ===== */
+        .quantum-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(20px);
+        }
+
+        .loader-core {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .orbital-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            border-top-color: var(--neon);
+            border-right-color: var(--accent);
+            border-bottom-color: var(--primary);
+            border-left-color: var(--secondary);
+            animation: quantumSpin 3s linear infinite;
+            filter: blur(1px);
+            box-shadow: 
+                0 0 60px rgba(99, 102, 241, 0.3),
+                inset 0 0 60px rgba(6, 182, 212, 0.2);
+        }
+
+        .orbital-ring:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 50px;
+            left: 50px;
+            animation: quantumSpin 2s linear infinite reverse;
+            border-top-color: var(--accent);
+            border-right-color: var(--neon);
+            border-bottom-color: var(--secondary);
+            border-left-color: var(--primary);
+        }
+
+        .orbital-ring:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 100px;
+            left: 100px;
+            animation: quantumSpin 1s linear infinite;
+            border-top-color: var(--secondary);
+            border-right-color: var(--primary);
+            border-bottom-color: var(--accent);
+            border-left-color: var(--neon);
+        }
+
+        .neural-core {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            top: 125px;
+            left: 125px;
+            background: var(--gradient);
+            border-radius: 50%;
+            animation: 
+                quantumGlow 2s infinite alternate,
+                hologramFlicker 3s infinite ease-in-out;
+            z-index: 2;
+        }
+
+        .loader-text {
+            position: absolute;
+            top: calc(100% + 40px);
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 1.2em;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: morphingGradient 5s infinite ease-in-out;
+        }
+
+        @keyframes quantumSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
+        .hologram-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            opacity: 0;
+            animation: floatIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* ===== НАНО-ТЕХНОЛОГИЧЕСКАЯ НАВИГАЦИЯ ===== */
+        .nanotech-nav {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 15px 30px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(99, 102, 241, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8em;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: logoPulse 4s infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            }
+            50% { 
+                transform: scale(1.05);
+                text-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+            }
+        }
+
+        .nav-particles {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-particle {
+            width: 8px;
+            height: 8px;
+            background: var(--neon);
+            border-radius: 50%;
+            animation: particleWave 3s infinite ease-in-out;
+            box-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        .nav-particle:nth-child(2) { animation-delay: 0.5s; }
+        .nav-particle:nth-child(3) { animation-delay: 1s; }
+        .nav-particle:nth-child(4) { animation-delay: 1.5s; }
+
+        .nav-menu {
+            display: flex;
+            gap: 15px;
+        }
+
+        .quantum-nav-btn {
+            position: relative;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .quantum-nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .quantum-nav-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 10px 30px rgba(99, 102, 241, 0.3),
+                0 0 0 1px rgba(99, 102, 241, 0.2);
+        }
+
+        .quantum-nav-btn:hover::before {
+            left: 100%;
+        }
+
+        /* ===== НЕЙРО-ШАПКА ===== */
+        .neural-header {
+            position: relative;
+            padding: 100px 40px;
+            text-align: center;
+            margin-bottom: 60px;
+            overflow: hidden;
+            border-radius: 30px;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.2) 0%, transparent 50%);
+        }
+
+        .header-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: hologramFlicker 4s infinite ease-in-out;
+        }
+
+        .hologram-title {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+            background: var(--gradient-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: 
+                titleHologram 6s infinite ease-in-out,
+                morphingGradient 8s infinite;
+            position: relative;
+            text-shadow: 
+                0 0 60px rgba(99, 102, 241, 0.3),
+                0 0 120px rgba(6, 182, 212, 0.2);
+        }
+
+        @keyframes titleHologram {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                filter: hue-rotate(0deg);
+            }
+            25% { 
+                transform: translateY(-10px) scale(1.02);
+                filter: hue-rotate(90deg);
+            }
+            50% { 
+                transform: translateY(0) scale(1);
+                filter: hue-rotate(180deg);
+            }
+            75% { 
+                transform: translateY(10px) scale(0.98);
+                filter: hue-rotate(270deg);
+            }
+        }
+
+        .quantum-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .quantum-btn {
+            position: relative;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: quantumGlow 2s infinite alternate;
+        }
+
+        .quantum-btn.primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 
+                0 20px 40px rgba(99, 102, 241, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .quantum-btn.secondary {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--light);
+            border: 2px solid var(--neon);
+            box-shadow: 
+                0 10px 30px rgba(0, 255, 136, 0.3),
+                0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        .quantum-btn:hover {
+            transform: 
+                translateY(-5px) 
+                scale(1.05) 
+                perspective(1000px) 
+                rotateX(10deg);
+            box-shadow: 
+                0 30px 60px rgba(99, 102, 241, 0.6),
+                0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== КВАНТОВЫЕ КАРТОЧКИ ===== */
+        .quantum-section {
+            position: relative;
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            overflow: hidden;
+        }
+
+        .quantum-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, transparent 40%, rgba(99, 102, 241, 0.05) 50%, transparent 60%);
+            animation: particleWave 6s infinite linear;
+            pointer-events: none;
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .quantum-card {
+            position: relative;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 25px;
+            padding: 35px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            animation: floatIn 1s ease-out forwards;
+            animation-delay: calc(var(--index, 0) * 0.1s);
+        }
+
+        .quantum-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .quantum-card:hover {
+            transform: 
+                translateY(-15px) 
+                scale(1.02) 
+                perspective(1000px) 
+                rotateY(5deg);
+            border-color: var(--neon);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(99, 102, 241, 0.2),
+                0 0 0 1px rgba(0, 255, 136, 0.1);
+        }
+
+        .quantum-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: iconFloat 4s infinite ease-in-out;
+            display: inline-block;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg);
+                filter: hue-rotate(0deg);
+            }
+            25% { 
+                transform: translateY(-10px) rotate(-5deg);
+                filter: hue-rotate(90deg);
+            }
+            75% { 
+                transform: translateY(5px) rotate(5deg);
+                filter: hue-rotate(270deg);
+            }
+        }
+
+        /* ===== НЕЙРО-ТАБЛИЦА РАСПИСАНИЯ ===== */
+        .neural-schedule {
+            background: rgba(2, 6, 23, 0.8);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .schedule-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .quantum-class-btn {
+            padding: 15px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quantum-class-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .quantum-class-btn.active {
+            background: var(--gradient);
+            color: white;
+            animation: quantumGlow 2s infinite alternate;
+            transform: scale(1.05);
+        }
+
+        .hologram-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 40px 0;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: tableAppear 1s ease-out;
+        }
+
+        @keyframes tableAppear {
+            from {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(-30deg) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0) translateY(0);
+            }
+        }
+
+        .hologram-table th {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(139, 92, 246, 0.3));
+            color: white;
+            padding: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hologram-table th::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: particleWave 3s infinite;
+        }
+
+        .hologram-table td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .hologram-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .hologram-table tr:hover {
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(1.01);
+            box-shadow: 
+                inset 0 0 20px rgba(99, 102, 241, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== КВАНТОВЫЙ ФУТЕР ===== */
+        .quantum-footer {
+            position: relative;
+            background: rgba(2, 6, 23, 0.9);
+            padding: 80px 40px;
+            margin-top: 80px;
+            border-radius: 30px 30px 0 0;
+            overflow: hidden;
+        }
+
+        .footer-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient);
+            animation: morphingGradient 10s infinite;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-link {
+            color: rgba(241, 245, 249, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-link:hover {
+            color: var(--neon);
+            transform: translateX(10px);
+        }
+
+        .footer-link::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            opacity: 1;
+            right: -25px;
+        }
+
+        /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+        .quantum-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(2, 6, 23, 0.95);
+            z-index: 10000;
+            backdrop-filter: blur(30px);
+            animation: modalAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                backdrop-filter: blur(0);
+            }
+            to {
+                opacity: 1;
+                backdrop-filter: blur(30px);
+            }
+        }
+
+        .modal-hologram {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalFloat 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 60px 120px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(99, 102, 241, 0.2);
+        }
+
+        @keyframes modalFloat {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%) perspective(1000px) rotateX(-15deg) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) perspective(1000px) rotateX(0) scale(1);
+            }
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 1024px) {
+            .hologram-title {
+                font-size: 3.2em;
+            }
+            
+            .quantum-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hologram-title {
+                font-size: 2.5em;
+            }
+            
+            .nanotech-nav {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .quantum-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quantum-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .hologram-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .quantum-section,
+            .neural-header {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hologram-title {
+                font-size: 2em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+            
+            .quantum-card {
+                padding: 25px;
+            }
+        }
+
+        /* ===== ПРОЧИЕ АНИМАЦИИ ===== */
+        @keyframes dataStream {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        @keyframes cyberScan {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .cyber-scan {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon), transparent);
+            animation: cyberScan 2s infinite;
+            filter: blur(1px);
+        }
+
+        .data-stream {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--accent), transparent);
+            animation: dataStream 1.5s infinite linear;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Нейро-космический фон -->
+    <div class="neural-network-bg"></div>
+    
+    <!-- Квантовые частицы -->
+    <div class="quantum-particles" id="quantumParticles"></div>
+    
+    <!-- Голографическая сетка -->
+    <div class="hologram-grid"></div>
+
+    <!-- Квантовый загрузчик -->
+    <div class="quantum-loader" id="quantumLoader">
+        <div class="loader-core">
+            <div class="orbital-ring"></div>
+            <div class="orbital-ring"></div>
+            <div class="orbital-ring"></div>
+            <div class="neural-core"></div>
+        </div>
+        <div class="loader-text" id="loaderText">ИНИЦИАЛИЗАЦИЯ НЕЙРОСЕТИ...</div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="hologram-container" id="mainContent" style="display: none;">
+        <!-- Нанотехнологическая навигация -->
+        <nav class="nanotech-nav">
+            <div class="nav-brand">
+                <span>🧠</span>
+                <span>НЕЙРО-БОТ</span>
+                <div class="nav-particles">
+                    <div class="nav-particle"></div>
+                    <div class="nav-particle"></div>
+                    <div class="nav-particle"></div>
+                    <div class="nav-particle"></div>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <button class="quantum-nav-btn" onclick="quantumScroll('about')">
+                    <span>⚡</span> КВАНТОВЫЙ ПРОЕКТ
+                </button>
+                <button class="quantum-nav-btn" onclick="quantumScroll('schedule')">
+                    <span>🌀</span> РАСПИСАНИЕ
+                </button>
+                <button class="quantum-nav-btn" onclick="quantumScroll('features')">
+                    <span>✨</span> ВОЗМОЖНОСТИ
+                </button>
+                <button class="quantum-nav-btn" onclick="showHologramModal('sources')">
+                    <span>📚</span> НЕЙРО-БАЗА
+                </button>
+                <button class="quantum-nav-btn" onclick="showHologramModal('demo')">
+                    <span>🚀</span> ЗАПУСК
+                </button>
+            </div>
+        </nav>
+
+        <!-- Нейро-шапка -->
+        <header class="neural-header">
+            <div class="header-glow"></div>
+            <h1 class="hologram-title">ШКОЛЬНЫЙ НЕЙРО-БОТ 🧠</h1>
+            <p style="font-size: 1.5em; margin-bottom: 20px; opacity: 0.9; max-width: 800px; margin: 0 auto 30px;">
+                <span style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    КВАНТОВЫЙ ПОМОЩНИК БУДУЩЕГО
+                </span>
+            </p>
+            <p style="font-size: 1.2em; opacity: 0.8; max-width: 900px; margin: 0 auto 40px; line-height: 1.6;">
+                Искусственный интеллект нового поколения для навигации в школьном пространстве. 
+                Голографические интерфейсы, квантовая аналитика и нейросетевое обучение в реальном времени.
+            </p>
+            <div class="quantum-buttons">
+                <button class="quantum-btn primary" onclick="showHologramModal('demo')">
+                    <span>⚡</span> ЗАПУСТИТЬ НЕЙРО-СЕТЬ
+                </button>
+                <button class="quantum-btn secondary" onclick="quantumScroll('schedule')">
+                    <span>🌀</span> КВАНТОВОЕ РАСПИСАНИЕ
+                </button>
+            </div>
+        </header>
+
+        <!-- О проекте -->
+        <section class="quantum-section" id="about">
+            <div class="cyber-scan"></div>
+            <h2 class="section-title">⚡ КВАНТОВЫЙ ПРОЕКТ</h2>
+            <div class="quantum-grid">
+                <div class="quantum-card" style="--index: 0">
+                    <div class="card-icon">🌀</div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 15px; color: var(--neon);">НЕЙРО-ЦЕЛЬ</h3>
+                    <p style="opacity: 0.9; line-height: 1.6; margin-bottom: 20px;">
+                        Создание квантовой системы навигации с элементами искусственного интеллекта 
+                        для мгновенной адаптации к изменяющимся условиям школьной среды.
+                    </p>
+                    <div style="display: flex; gap: 15px; margin-top: 25px;">
+                        <span style="padding: 8px 15px; background: rgba(99, 102, 241, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            🧠 Нейросеть
+                        </span>
+                        <span style="padding: 8px 15px; background: rgba(6, 182, 212, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            ⚡ AI
+                        </span>
+                    </div>
+                </div>
+
+                <div class="quantum-card" style="--index: 1">
+                    <div class="card-icon">✨</div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 15px; color: var(--accent);">ТЕХНО-МОДЕЛЬ</h3>
+                    <p style="opacity: 0.9; line-height: 1.6; margin-bottom: 20px;">
+                        Голографические интерфейсы, квантовые вычисления, дополненная реальность 
+                        и нейросетевая аналитика в единой экосистеме.
+                    </p>
+                    <div style="display: flex; gap: 15px; margin-top: 25px;">
+                        <span style="padding: 8px 15px; background: rgba(139, 92, 246, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            📡 AR
+                        </span>
+                        <span style="padding: 8px 15px; background: rgba(0, 255, 136, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            🌀 Кванты
+                        </span>
+                    </div>
+                </div>
+
+                <div class="quantum-card" style="--index: 2">
+                    <div class="card-icon">🚀</div>
+                    <h3 style="font-size: 1.5em; margin-bottom: 15px; color: var(--primary-glow);">БУДУЩЕЕ СЕЙЧАС</h3>
+                    <p style="opacity: 0.9; line-height: 1.6; margin-bottom: 20px;">
+                        Реализация технологий 2030 года уже сегодня. Адаптивные алгоритмы, 
+                        машинное обучение и квантовая навигация в вашей школе.
+                    </p>
+                    <div style="display: flex; gap: 15px; margin-top: 25px;">
+                        <span style="padding: 8px 15px; background: rgba(245, 158, 11, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            2030
+                        </span>
+                        <span style="padding: 8px 15px; background: rgba(16, 185, 129, 0.2); border-radius: 10px; font-size: 0.9em;">
+                            ML
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Расписание -->
+        <section class="quantum-section" id="schedule">
+            <div class="data-stream"></div>
+            <h2 class="section-title">🌀 КВАНТОВОЕ РАСПИСАНИЕ</h2>
+            <div class="neural-schedule">
+                <div class="schedule-selector" id="classSelector"></div>
+                <div id="scheduleContent"></div>
+            </div>
+        </section>
+
+        <!-- Возможности -->
+        <section class="quantum-section" id="features">
+            <h2 class="section-title">✨ НЕЙРО-ВОЗМОЖНОСТИ</h2>
+            <div class="quantum-grid">
+                <div class="quantum-card">
+                    <div class="card-icon">🧭</div>
+                    <h3 style="font-size: 1.4em; margin-bottom: 15px; color: var(--neon);">КВАНТОВАЯ НАВИГАЦИЯ</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">
+                        Голографические карты школы с квантовыми маршрутами в режиме реального времени.
+                    </p>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 20px;">
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--neon);">⚡</span> AR-навигация
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--neon);">🌀</span> Квантовые маршруты
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--neon);">✨</span> Голографические карты
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="quantum-card">
+                    <div class="card-icon">📊</div>
+                    <h3 style="font-size: 1.4em; margin-bottom: 15px; color: var(--accent);">НЕЙРО-РАСПИСАНИЕ</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">
+                        Адаптивное расписание с искусственным интеллектом, прогнозирующим изменения.
+                    </p>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 20px;">
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent);">🤖</span> AI-прогнозирование
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent);">📡</span> Реальное время
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent);">⚡</span> Автоадаптация
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="quantum-card">
+                    <div class="card-icon">🎓</div>
+                    <h3 style="font-size: 1.4em; margin-bottom: 15px; color: var(--primary-glow);">НЕЙРО-ПРЕПОДАВАТЕЛИ</h3>
+                    <p style="opacity: 0.9; line-height: 1.6;">
+                        Виртуальные ассистенты преподавателей с искусственным интеллектом.
+                    </p>
+                    <ul style="list-style: none; padding-left: 0; margin-top: 20px;">
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary-glow);">🤖</span> AI-ассистенты
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary-glow);">📚</span> Виртуальные консультации
+                        </li>
+                        <li style="padding: 10px 0; display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--primary-glow);">✨</span> Голограммы
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Квантовый футер -->
+        <footer class="quantum-footer">
+            <div class="footer-glow"></div>
+            <div class="footer-grid">
+                <div>
+                    <h3 style="font-size: 1.8em; margin-bottom: 20px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        НЕЙРО-БОТ
+                    </h3>
+                    <p style="opacity: 0.8; line-height: 1.6;">
+                        Квантовая система навигации для школ будущего. 
+                        Технологии завтрашнего дня доступны уже сегодня.
+                    </p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 20px; color: var(--neon);">НЕЙРО-ССЫЛКИ</h4>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <a href="#" class="footer-link" onclick="showHologramModal('sources')">📚 Нейро-база знаний</a>
+                        <a href="#" class="footer-link" onclick="showHologramModal('demo')">🚀 Запуск системы</a>
+                        <a href="#" class="footer-link" onclick="showHologramModal('team')">👥 Квантовая команда</a>
+                        <a href="#" class="footer-link" onclick="showHologramModal('contact')">📞 Нейро-контакты</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(99, 102, 241, 0.2);">
+                <p style="opacity: 0.7; margin-bottom: 10px;">
+                    © 2026 ШКОЛЬНЫЙ НЕЙРО-БОТ | КВАНТОВАЯ ВЕРСИЯ 3.0
+                </p>
+                <div style="display: flex; justify-content: center; gap: 30px; margin-top: 20px; opacity: 0.8;">
+                    <span>🧠 yakutc</span>
+                    <span>⚡ Ivan Mandrygin</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="quantum-modal" id="sourcesModal">
+        <div class="modal-hologram">
+            <h2 style="font-size: 2.5em; margin-bottom: 30px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                📚 НЕЙРО-БАЗА ЗНАНИЙ
+            </h2>
+            <!-- Контент модального окна -->
+        </div>
+    </div>
+
+    <div class="quantum-modal" id="demoModal">
+        <div class="modal-hologram">
+            <h2 style="font-size: 2.5em; margin-bottom: 30px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                🚀 ЗАПУСК НЕЙРО-СЕТИ
+            </h2>
+            <!-- Контент демо -->
+        </div>
+    </div>
+
+    <script>
+        // ===== КВАНТОВЫЙ ИНИЦИАЛИЗАТОР =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создание квантовых частиц
+            createQuantumParticles(500);
+            
+            // Запуск нейро-загрузки
+            startNeuralBootSequence();
+        });
+
+        // ===== СОЗДАНИЕ КВАНТОВЫХ ЧАСТИЦ =====
+        function createQuantumParticles(count) {
+            const container = document.getElementById('quantumParticles');
+            const colors = [
+                '#6366f1', '#8b5cf6', '#06b6d4', '#10b981', '#00ff88', '#f59e0b'
+            ];
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'quantum-particle';
+                
+                // Позиция
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Цвет
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Размер
+                const size = 2 + Math.random() * 6;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Анимация
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                particle.style.animation = `
+                    quantumFloat ${duration}s infinite ease-in-out ${delay}s,
+                    quantumGlow ${2 + Math.random() * 3}s infinite alternate
+                `;
+                
+                // 3D эффект
+                particle.style.transform = `
+                    translate3d(
+                        ${Math.random() * 100}px,
+                        ${Math.random() * 100}px,
+                        ${Math.random() * 500}px
+                    )
+                `;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== НЕЙРО-ЗАГРУЗКА =====
+        function startNeuralBootSequence() {
+            const loader = document.getElementById('quantumLoader');
+            const loaderText = document.getElementById('loaderText');
+            const texts = [
+                'ИНИЦИАЛИЗАЦИЯ НЕЙРОСЕТИ...',
+                'ЗАГРУЗКА КВАНТОВЫХ АЛГОРИТМОВ...',
+                'КАЛИБРОВКА ГОЛОГРАФИЧЕСКИХ ИНТЕРФЕЙСОВ...',
+                'АКТИВАЦИЯ ИСКУССТВЕННОГО ИНТЕЛЛЕКТА...',
+                'СИСТЕМА ГОТОВА К ЗАПУСКУ 🚀'
+            ];
+            
+            let step = 0;
+            
+            const sequence = setInterval(() => {
+                if (step < texts.length) {
+                    loaderText.textContent = texts[step];
+                    step++;
+                } else {
+                    clearInterval(sequence);
+                    
+                    // Завершение загрузки
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        loader.style.transition = 'opacity 1s ease-out';
+                        
+                        setTimeout(() => {
+                            loader.style.display = 'none';
+                            document.getElementById('mainContent').style.display = 'block';
+                            
+                            // Инициализация интерфейса
+                            initQuantumInterface();
+                            
+                            // Квантовый запуск
+                            createQuantumExplosion();
+                        }, 1000);
+                    }, 500);
+                }
+            }, 800);
+        }
+
+        // ===== КВАНТОВЫЙ ИНТЕРФЕЙС =====
+        function initQuantumInterface() {
+            // Создание кнопок классов
+            createQuantumClassButtons();
+            
+            // Загрузка расписания
+            loadQuantumSchedule('5a');
+            
+            // Анимация карточек
+            animateQuantumCards();
+            
+            // Параллакс эффект
+            initParallax();
+        }
+
+        // ===== КВАНТОВЫЙ ВЗРЫВ =====
+        function createQuantumExplosion() {
+            const colors = ['#6366f1', '#8b5cf6', '#06b6d4', '#00ff88', '#f59e0b'];
+            
+            for (let i = 0; i < 100; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    width: 8px;
+                    height: 8px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    border-radius: 50%;
+                    top: 50%;
+                    left: 50%;
+                    pointer-events: none;
+                    z-index: 10000;
+                    animation: quantumExplode 1.5s ease-out forwards;
+                    box-shadow: 0 0 20px currentColor;
+                `;
+                
+                // Добавление анимации
+                if (!document.getElementById('explosion-animation')) {
+                    const style = document.createElement('style');
+                    style.id = 'explosion-animation';
+                    style.textContent = `
+                        @keyframes quantumExplode {
+                            0% {
+                                transform: 
+                                    translate(-50%, -50%) 
+                                    scale(0) 
+                                    rotate(0deg);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: 
+                                    translate(
+                                        ${(Math.random() - 0.5) * 2000}px,
+                                        ${(Math.random() - 0.5) * 2000}px
+                                    ) 
+                                    scale(${0.5 + Math.random() * 2}) 
+                                    rotate(${Math.random() * 720}deg);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1500);
+            }
+        }
+
+        // ===== ПАРАЛЛАКС ЭФФЕКТ =====
+        function initParallax() {
+            document.addEventListener('mousemove', (e) => {
+                const x = (e.clientX / window.innerWidth - 0.5) * 50;
+                const y = (e.clientY / window.innerHeight - 0.5) * 50;
+                
+                document.querySelectorAll('.quantum-particle').forEach((particle, index) => {
+                    const depth = (index % 5 + 1) * 0.2;
+                    particle.style.transform = `
+                        translate3d(
+                            ${x * depth}px,
+                            ${y * depth}px,
+                            ${Math.random() * 500}px
+                        )
+                    `;
+                });
+            });
+        }
+
+        // ===== КВАНТОВАЯ ПРОКРУТКА =====
+        function quantumScroll(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                // Создание эффекта телепортации
+                createTeleportEffect();
+                
+                setTimeout(() => {
+                    section.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Подсветка секции
+                    section.style.animation = 'none';
+                    setTimeout(() => {
+                        section.style.animation = 'quantumGlow 1s ease-out';
+                    }, 10);
+                }, 300);
+            }
+        }
+
+        // ===== ЭФФЕКТ ТЕЛЕПОРТАЦИИ =====
+        function createTeleportEffect() {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: var(--gradient);
+                z-index: 9998;
+                opacity: 0;
+                animation: teleport 0.3s ease-out;
+                pointer-events: none;
+            `;
+            
+            if (!document.getElementById('teleport-animation')) {
+                const style = document.createElement('style');
+                style.id = 'teleport-animation';
+                style.textContent = `
+                    @keyframes teleport {
+                        0% { opacity: 0; transform: scale(0.8); }
+                        50% { opacity: 0.5; transform: scale(1); }
+                        100% { opacity: 0; transform: scale(1.2); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            document.body.appendChild(overlay);
+            setTimeout(() => overlay.remove(), 300);
+        }
+
+        // ===== ДАННЫЕ РАСПИСАНИЯ =====
+        const QUANTUM_SCHEDULE = {
+            "5a": {
+                "ПОНЕДЕЛЬНИК": [
+                    ["1", "8:30-9:15", "КВАНТОВАЯ ФИЗИКА", "Др. Нейтрон", "🌀 КВАНТ-ЛАБ"],
+                    ["2", "9:25-10:10", "НЕЙРО-МАТЕМАТИКА", "Проф. Алгоритмов", "⚡ НЕЙРО-КЛАСС"],
+                    ["3", "10:30-11:15", "КИБЕР-ЛИНГВИСТИКА", "ИИ Лингва", "📚 ГОЛОГРАММА"],
+                    ["4", "11:25-12:10", "AR-ИСКУССТВО", "Худ. Виртус", "🎨 AR-СТУДИЯ"],
+                    ["5", "12:20-13:05", "РОБОТОТЕХНИКА", "Инж. Роботос", "🤖 ЛАБОРАТОРИЯ"]
+                ],
+                "ВТОРНИК": [
+                    ["1", "8:30-9:15", "ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ", "AI Мента", "🧠 AI-ЦЕНТР"],
+                    ["2", "9:25-10:10", "КОСМИЧЕСКАЯ БИОЛОГИЯ", "Др. Галактикус", "🌌 ОРБИТА"],
+                    ["3", "10:30-11:15", "ГОЛОГРАФИЧЕСКОЕ МОДЕЛИРОВАНИЕ", "Проф. Голограм", "✨ ГОЛО-ЛАБ"],
+                    ["4", "11:25-12:10", "КИБЕРСПОРТ", "Тренер Нейрон", "⚡ AR-ЗАЛ"],
+                    ["5", "12:20-13:05", "ПРОГРАММИРОВАНИЕ БУДУЩЕГО", "Дев. Квантум", "💻 КВАНТ-СЕРВЕР"]
+                ]
+            },
+            // ... остальные классы
+        };
+
+        // ===== СОЗДАНИЕ КНОПОК КЛАССОВ =====
+        function createQuantumClassButtons() {
+            const container = document.getElementById('classSelector');
+            const classes = ['5a', '5б', '6a', '6б', '7a', '7б', '8a', '8б', '9a', '9б', '10a', '10б', '11a', '11б'];
+            
+            container.innerHTML = '';
+            
+            classes.forEach((cls, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quantum-class-btn';
+                btn.textContent = `⚡ ${cls.toUpperCase()}`;
+                btn.onclick = () => selectQuantumClass(cls);
+                
+                // Анимация появления
+                btn.style.animation = `floatIn 0.5s ease-out ${index * 0.05}s both`;
+                
+                container.appendChild(btn);
+            });
+        }
+
+        // ===== ВЫБОР КЛАССА =====
+        let currentQuantumClass = '5a';
+        
+        function selectQuantumClass(cls) {
+            currentQuantumClass = cls;
+            
+            // Анимация переключения
+            document.querySelectorAll('.quantum-class-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(cls.toUpperCase())) {
+                    btn.classList.add('active');
+                    
+                    // Эффект выбора
+                    createSelectionEffect(btn);
+                }
+            });
+            
+            // Загрузка расписания
+            loadQuantumSchedule(cls);
+            
+            // Квантовый эффект
+            createQuantumRipple();
+        }
+
+        // ===== ЭФФЕКТ ВЫБОРА =====
+        function createSelectionEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const effect = document.createElement('div');
+            
+            effect.style.cssText = `
+                position: fixed;
+                width: ${rect.width}px;
+                height: ${rect.height}px;
+                top: ${rect.top}px;
+                left: ${rect.left}px;
+                border: 2px solid var(--neon);
+                border-radius: 15px;
+                pointer-events: none;
+                z-index: 1000;
+                animation: selectionPulse 0.5s ease-out forwards;
+                box-shadow: 0 0 30px var(--neon-glow);
+            `;
+            
+            document.body.appendChild(effect);
+            setTimeout(() => effect.remove(), 500);
+            
+            // Добавление анимации
+            if (!document.getElementById('selection-animation')) {
+                const style = document.createElement('style');
+                style.id = 'selection-animation';
+                style.textContent = `
+                    @keyframes selectionPulse {
+                        0% { 
+                            opacity: 1;
+                            transform: scale(1);
+                            border-width: 2px;
+                        }
+                        100% { 
+                            opacity: 0;
+                            transform: scale(1.5);
+                            border-width: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ===== ЗАГРУЗКА РАСПИСАНИЯ =====
+        function loadQuantumSchedule(cls) {
+            const container = document.getElementById('scheduleContent');
+            const schedule = QUANTUM_SCHEDULE[cls] || QUANTUM_SCHEDULE['5a'];
+            
+            let html = `
+                <h3 style="font-size: 1.8em; margin-bottom: 30px; text-align: center; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    ⚡ РАСПИСАНИЕ ${cls.toUpperCase()} КЛАССА
+                </h3>
+            `;
+            
+            Object.entries(schedule).forEach(([day, lessons], dayIndex) => {
+                html += `
+                    <div style="margin-bottom: 50px; animation: floatIn 0.6s ease-out ${dayIndex * 0.1}s both;">
+                        <h4 style="font-size: 1.4em; padding: 15px; background: linear-gradient(90deg, rgba(99,102,241,0.2), rgba(6,182,212,0.2)); border-radius: 15px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <span>🌀</span> ${day}
+                        </h4>
+                        <table class="hologram-table">
+                            <thead>
+                                <tr>
+                                    <th>⚡</th>
+                                    <th>⏰</th>
+                                    <th>🎓</th>
+                                    <th>👨‍🏫</th>
+                                    <th>📍</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                lessons.forEach((lesson, lessonIndex) => {
+                    html += `
+                        <tr style="animation: floatIn 0.3s ease-out ${lessonIndex * 0.05}s both">
+                            <td><span style="color: var(--neon);">${lesson[0]}</span></td>
+                            <td><strong>${lesson[1]}</strong></td>
+                            <td><span style="color: var(--accent);">${lesson[2]}</span></td>
+                            <td>${lesson[3]}</td>
+                            <td>
+                                <button onclick="showQuantumCabinet('${lesson[4]}')" style="background: none; border: none; color: var(--primary-glow); cursor: pointer; font-weight: bold;">
+                                    ${lesson[4]}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // ===== КВАНТОВЫЙ КАБИНЕТ =====
+        function showQuantumCabinet(cabinet) {
+            createHologramPopup(`
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 4em; margin-bottom: 20px; animation: iconFloat 2s infinite;">🌀</div>
+                    <h3 style="font-size: 1.8em; margin-bottom: 15px; color: var(--neon);">${cabinet}</h3>
+                    <p style="opacity: 0.9; margin-bottom: 20px;">Квантовая лаборатория будущего</p>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 30px;">
+                        <div style="padding: 15px; background: rgba(99,102,241,0.1); border-radius: 10px;">
+                            <div style="font-size: 2em;">🧭</div>
+                            <div>AR-навигация</div>
+                        </div>
+                        <div style="padding: 15px; background: rgba(6,182,212,0.1); border-radius: 10px;">
+                            <div style="font-size: 2em;">🤖</div>
+                            <div>AI-помощник</div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // ===== ГОЛОГРАММНЫЙ ПОПАП =====
+        function createHologramPopup(content) {
+            const popup = document.createElement('div');
+            popup.className = 'quantum-modal';
+            popup.style.display = 'block';
+            popup.innerHTML = `
+                <div class="modal-hologram" style="max-width: 400px;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--light); font-size: 2em; cursor: pointer; opacity: 0.7; transition: opacity 0.3s;"
+                            onmouseover="this.style.opacity='1'" 
+                            onmouseout="this.style.opacity='0.7'">
+                        ×
+                    </button>
+                    ${content}
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // Закрытие по клику на фон
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) popup.remove();
+            });
+        }
+
+        // ===== АНИМАЦИЯ КАРТОЧЕК =====
+        function animateQuantumCards() {
+            const cards = document.querySelectorAll('.quantum-card');
+            
+            cards.forEach((card, index) => {
+                // Парящий эффект
+                card.style.animation = `
+                    floatIn 0.8s ease-out ${index * 0.1}s forwards,
+                    cardFloat 6s infinite ease-in-out ${index * 0.2}s
+                `;
+                
+                // Добавление анимации парения
+                if (!document.getElementById('card-float-animation')) {
+                    const style = document.createElement('style');
+                    style.id = 'card-float-animation';
+                    style.textContent = `
+                        @keyframes cardFloat {
+                            0%, 100% { transform: translateY(0) rotateX(0); }
+                            25% { transform: translateY(-10px) rotateX(5deg); }
+                            75% { transform: translateY(5px) rotateX(-2deg); }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                }
+            });
+        }
+
+        // ===== КВАНТОВАЯ РЯБЬ =====
+        function createQuantumRipple() {
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                border: 2px solid var(--neon);
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 9999;
+                animation: rippleExpand 1s ease-out forwards;
+                box-shadow: 0 0 60px var(--neon-glow);
+            `;
+            
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 1000);
+            
+            // Добавление анимации
+            if (!document.getElementById('ripple-animation')) {
+                const style = document.createElement('style');
+                style.id = 'ripple-animation';
+                style.textContent = `
+                    @keyframes rippleExpand {
+                        0% {
+                            width: 0;
+                            height: 0;
+                            opacity: 1;
+                            border-width: 2px;
+                        }
+                        100% {
+                            width: 200vh;
+                            height: 200vh;
+                            opacity: 0;
+                            border-width: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ===== ПОКАЗ МОДАЛЬНЫХ ОКОН =====
+        function showHologramModal(type) {
+            let content = '';
+            let title = '';
+            
+            switch(type) {
+                case 'sources':
+                    title = '📚 НЕЙРО-БАЗА ЗНАНИЙ';
+                    content = `
+                        <div style="max-height: 60vh; overflow-y: auto; padding-right: 10px;">
+                            <div style="display: grid; gap: 25px;">
+                                <div style="padding: 20px; background: rgba(99,102,241,0.1); border-radius: 15px; border-left: 4px solid var(--neon);">
+                                    <h4 style="color: var(--neon); margin-bottom: 10px;">🧬 КВАНТОВЫЕ ИСТОЧНИКИ</h4>
+                                    <ul style="list-style: none; padding-left: 0;">
+                                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                            <span>⚡</span> "Квантовая педагогика" - Др. Нейро
+                                        </li>
+                                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                            <span>🌀</span> AR/VR в образовании 2030
+                                        </li>
+                                    </ul>
+                                </div>
+                                
+                                <div style="padding: 20px; background: rgba(6,182,212,0.1); border-radius: 15px; border-left: 4px solid var(--accent);">
+                                    <h4 style="color: var(--accent); margin-bottom: 10px;">🤖 ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</h4>
+                                    <ul style="list-style: none; padding-left: 0;">
+                                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                            <span>🧠</span> Нейросетевые алгоритмы
+                                        </li>
+                                        <li style="padding: 8px 0; display: flex; align-items: center; gap: 10px;">
+                                            <span>⚡</span> Машинное обучение в реальном времени
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                    
+                case 'demo':
+                    title = '🚀 ЗАПУСК НЕЙРО-СЕТИ';
+                    content = `
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 6em; margin-bottom: 30px; animation: quantumSpin 3s infinite linear;">🌀</div>
+                            <p style="opacity: 0.9; margin-bottom: 30px; font-size: 1.1em;">
+                                Активация квантовой системы навигации...
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <button class="quantum-nav-btn" onclick="quantumScroll('schedule')" style="width: 100%;">
+                                    📅 РАСПИСАНИЕ
+                                </button>
+                                <button class="quantum-nav-btn" onclick="createQuantumParty()" style="width: 100%;">
+                                    🎉 ПРАЗДНИК!
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            createHologramPopup(`
+                <h2 style="font-size: 2.2em; margin-bottom: 30px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    ${title}
+                </h2>
+                ${content}
+            `);
+        }
+
+        // ===== КВАНТОВАЯ ВЕЧЕРИНКА =====
+        function createQuantumParty() {
+            // Конфетти
+            for (let i = 0; i < 200; i++) {
+                createQuantumConfetti();
+            }
+            
+            // Световые эффекты
+            createLightShow();
+            
+            // Звуковой эффект (визуальный)
+            createSoundWave();
+            
+            // Сообщение
+            setTimeout(() => {
+                createHologramPopup(`
+                    <div style="text-align: center; padding: 20px;">
+                        <div style="font-size: 4em; margin-bottom: 20px; animation: bounce 1s infinite;">🎉</div>
+                        <h3 style="color: var(--neon); margin-bottom: 15px;">КВАНТОВАЯ ВЕЧЕРИНКА!</h3>
+                        <p>Система активирована на 100%! 🚀</p>
+                    </div>
+                `);
+            }, 500);
+        }
+
+        function createQuantumConfetti() {
+            const confetti = document.createElement('div');
+            const colors = ['#6366f1', '#8b5cf6', '#06b6d4', '#00ff88', '#f59e0b'];
+            const shapes = ['circle', 'square', 'triangle'];
+            const shape = shapes[Math.floor(Math.random() * shapes.length)];
+            
+            let shapeStyle = '';
+            if (shape === 'triangle') {
+                shapeStyle = 'clip-path: polygon(50% 0%, 0% 100%, 100% 100%);';
+            }
+            
+            confetti.style.cssText = `
+                position: fixed;
+                width: 15px;
+                height: 15px;
+                background: ${colors[Math.floor(Math.random() * colors.length)]};
+                top: -20px;
+                left: ${Math.random() * 100}%;
+                border-radius: ${shape === 'circle' ? '50%' : '0'};
+                ${shapeStyle}
+                animation: confettiFall ${1 + Math.random()}s ease-out forwards;
+                z-index: 9999;
+                transform: rotate(${Math.random() * 360}deg);
+                box-shadow: 0 0 20px currentColor;
+            `;
+            
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 2000);
+            
+            if (!document.getElementById('confetti-fall')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-fall';
+                style.textContent = `
+                    @keyframes confettiFall {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: 
+                                translateY(100vh) 
+                                translateX(${(Math.random() - 0.5) * 200}px)
+                                rotate(${720 + Math.random() * 720}deg);
+                            opacity: 0;
+                        }
+                    }
+                    
+                    @keyframes bounce {
+                        0%, 100% { transform: scale(1); }
+                        50% { transform: scale(1.2); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function createLightShow() {
+            const lights = document.createElement('div');
+            lights.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 9998;
+                animation: lightShow 2s ease-out forwards;
+            `;
+            
+            document.body.appendChild(lights);
+            setTimeout(() => lights.remove(), 2000);
+            
+            if (!document.getElementById('light-show')) {
+                const style = document.createElement('style');
+                style.id = 'light-show';
+                style.textContent = `
+                    @keyframes lightShow {
+                        0% {
+                            background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0) 0%, rgba(99,102,241,0) 50%);
+                            opacity: 1;
+                        }
+                        50% {
+                            background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0.3) 0%, rgba(99,102,241,0) 70%);
+                            opacity: 0.8;
+                        }
+                        100% {
+                            background: radial-gradient(circle at 50% 50%, rgba(99,102,241,0) 0%, rgba(99,102,241,0) 50%);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function createSoundWave() {
+            for (let i = 0; i < 10; i++) {
+                const wave = document.createElement('div');
+                wave.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    width: 0;
+                    height: 0;
+                    border: 2px solid var(--neon);
+                    border-radius: 50%;
+                    transform: translate(-50%, -50%);
+                    pointer-events: none;
+                    z-index: 9997;
+                    animation: soundWave 1s ease-out ${i * 0.1}s forwards;
+                `;
+                
+                document.body.appendChild(wave);
+                setTimeout(() => wave.remove(), 1000);
+            }
+            
+            if (!document.getElementById('sound-wave')) {
+                const style = document.createElement('style');
+                style.id = 'sound-wave';
+                style.textContent = `
+                    @keyframes soundWave {
+                        0% {
+                            width: 0;
+                            height: 0;
+                            opacity: 1;
+                            border-width: 3px;
+                        }
+                        100% {
+                            width: 100vh;
+                            height: 100vh;
+                            opacity: 0;
+                            border-width: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    </script>
+</body>
+</html>
